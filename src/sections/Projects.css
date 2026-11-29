@@ -1,3 +1,4 @@
+
 .projects-section {
   width: 100%;
   min-height: 520px;
@@ -14,28 +15,29 @@
 }
 
 .projects-heading-row {
-  min-height: 10px;
+  min-height: 72px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid #cfd5dc;
   margin-bottom: 90px;
+  padding: 8px 0 14px;
 }
 
 .projects-heading-row h2 {
-  margin: 0 0 10px;
+  margin: 0;
   font-size: clamp(36px, 5vw, 44px);
-  line-height: 0.86;
+  line-height: 1.1;
   letter-spacing: -3px;
   font-weight: 800;
-  transform: translateY(-18px);
+  transform: none;
 }
 
 .projects-heading-row p {
-  margin: 0 0 10px;
+  margin: 0;
   font-size: 12px;
   font-weight: 700;
-  transform: translateY(-18px);
+  transform: none;
 }
 
 .projects-list {
@@ -180,7 +182,7 @@
 .project-details {
   min-width: 0;
   padding-top: 20px;
-  transform: translateX(-54px); /* desktop only, reset in media queries */
+  transform: translateX(-54px);
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -244,6 +246,7 @@
 }
 
 /* Live site link */
+
 .project-link {
   margin-top: 20px;
   padding: 6px 12px;
@@ -263,6 +266,7 @@
 }
 
 /* Live site preview (iframe) */
+
 .project-live-preview {
   position: absolute;
   inset: 0;
@@ -319,7 +323,8 @@
 
 /* ---------- Responsive ---------- */
 
-/* Tablet and below: stack the layout so nothing overflows */
+/* Tablet and below */
+
 @media (max-width: 960px) {
   .projects-section {
     padding-top: 20px;
@@ -357,7 +362,6 @@
     max-width: 100%;
   }
 
-  /* Main bug fix: remove the desktop-only shift */
   .project-details {
     padding-top: 0;
     transform: none;
@@ -373,6 +377,7 @@
 }
 
 /* Phones */
+
 @media (max-width: 520px) {
   .projects-heading-row {
     min-height: 68px;

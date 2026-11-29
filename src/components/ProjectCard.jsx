@@ -11,7 +11,10 @@ function LivePreview({ url, title }) {
     const element = containerRef.current;
     if (!element) return undefined;
 
-    const updateScale = () => setScale(element.clientWidth / PREVIEW_WIDTH);
+    const updateScale = () => {
+      setScale(element.clientWidth / PREVIEW_WIDTH);
+    };
+
     updateScale();
 
     const observer = new ResizeObserver(updateScale);
@@ -34,6 +37,7 @@ function LivePreview({ url, title }) {
         loading="lazy"
         tabIndex={-1}
       />
+
       <a
         className="project-live-overlay"
         href={url}
@@ -62,7 +66,9 @@ function ProjectCard({ project }) {
   };
 
   useEffect(() => {
-    if (hasLivePreview || project.images.length < 2) return undefined;
+    if (hasLivePreview || project.images.length < 2) {
+      return undefined;
+    }
 
     const intervalId = window.setInterval(() => {
       setActiveImage((current) => (current + 1) % project.images.length);
@@ -100,6 +106,7 @@ function ProjectCard({ project }) {
                   >
                     ‹
                   </button>
+
                   <button
                     type="button"
                     className="project-carousel-arrow project-carousel-arrow-next"
@@ -135,6 +142,7 @@ function ProjectCard({ project }) {
 
       <div className="project-details">
         <h3>{project.title}</h3>
+
         <p>{project.description}</p>
 
         <div className="project-tags" aria-label="Technologies used">
@@ -155,6 +163,7 @@ function ProjectCard({ project }) {
                   <img src={tag.logo} alt="" />
                 )}
               </span>
+
               {typeof tag === "string" ? tag : tag.name}
             </span>
           ))}

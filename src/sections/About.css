@@ -277,7 +277,7 @@
     font-size: clamp(23px, 6vw, 32px);
     line-height: 1.35;
     letter-spacing: -0.4px;
-    text-align: left;
+    text-align: justify;
   }
 
   .about-image-wrapper {
